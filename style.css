@@ -34,3 +34,90 @@ input, textarea { width: 100%; padding: .8rem; border: 1px solid #aebbd0; border
 .small-note { color: var(--muted); font-size: .9rem; }
 footer { text-align: center; color: var(--muted); padding: 1.5rem; border-top: 1px solid var(--line); background: white; }
 @media (max-width: 560px) { .site-header { align-items: flex-start; flex-direction: column; } nav ul { gap: .1rem; } nav a { padding: .45rem .55rem; } main { margin: 1rem auto; } .hero, .page-heading { padding: 2rem 1rem; } }
+/* Advanced Responsive Design */
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #172033;
+  --accent: #245eea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+main {
+  display: grid;
+  gap: 2rem;
+}
+
+.site-header,
+nav,
+.button-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  min-width: 0;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 650px) {
+  main {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f8fafc;
+  }
+}
