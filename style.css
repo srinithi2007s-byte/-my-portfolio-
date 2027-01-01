@@ -121,3 +121,77 @@ img {
     --text: #f8fafc;
   }
 }
+/* Advanced Responsive Architecture */
+
+:root {
+  --primary-color: #245eea;
+  --surface-color: #ffffff;
+  --radius: 16px;
+  --section-gap: clamp(1rem, 3vw, 2rem);
+}
+
+main {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+  gap: var(--section-gap);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--surface-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-width: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, a {
+  transition: all 0.25s ease;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  main {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
